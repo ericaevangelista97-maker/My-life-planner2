@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8B5E4A" />
+  <title>My Life Planner ✦</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1 class="brand">My Life Planner ✦</h1>
+        <p id="status-bar" class="status">IndexedDB...</p>
+      </div>
+      <nav class="tabs" aria-label="Navigazione">
+        <button type="button" class="tab active" data-view="agenda" id="tab-agenda">Agenda</button>
+        <button type="button" class="tab" data-view="settings" id="tab-settings">Impostazioni</button>
+      </nav>
+    </header>
+
+    <main id="view-agenda" class="view active">
+      <section class="card">
+        <div class="cal-header">
+          <button type="button" id="prev-month" class="btn ghost">‹</button>
+          <h2 id="month-title"></h2>
+          <button type="button" id="next-month" class="btn ghost">›</button>
+        </div>
+        <div class="weekdays" id="weekdays"></div>
+        <div class="grid" id="calendar-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="day-head">
+          <h2 id="selected-day-title"></h2>
+          <button type="button" id="new-event-btn" class="btn primary">+ Nuovo</button>
+        </div>
+        <ul id="event-list" class="event-list"></ul>
+      </section>
+    </main>
+
+    <main id="view-settings" class="view">
+      <section class="card">
+        <h2 id="settings-title">Impostazioni</h2>
+        <label class="field">
+          <span id="lang-label">Lingua / Language</span>
+          <select id="lang-select">
+            <option value="it">Italiano</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <div class="row">
+          <button type="button" id="export-json" class="btn secondary">Esporta JSON</button>
+          <label class="btn secondary file-btn">
+            <span id="import-label">Importa JSON</span>
+            <input type="file" id="import-json" accept="application/json" hidden />
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="event-dialog" class="dialog">
+    <form method="dialog" id="event-form" class="form">
+      <h3 id="dialog-title">Appuntamento</h3>
+      <input type="hidden" id="event-id" />
+      <label class="field">
+        <span id="label-title">Titolo</span>
+        <input type="text" id="event-title" required />
+      </label>
+      <div class="row-2">
+        <label class="field">
+          <span id="label-date">Data</span>
+          <input type="date" id="event-date" required />
+        </label>
+        <label class="field">
+          <span id="label-time">Ora</span>
+          <input type="time" id="event-time" value="09:00" />
+        </label>
+      </div>
+      <label class="field">
+        <span id="label-category">Categoria</span>
+        <select id="event-category">
+          <option value="personal">Personale</option>
+          <option value="work">Lavoro</option>
+          <option value="health">Salute</option>
+        </select>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="delete-event-btn" class="btn danger" hidden>Elimina</button>
+        <button type="button" id="cancel-event-btn" class="btn ghost">Annulla</button>
+        <button type="submit" id="save-event-btn" class="btn primary">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
