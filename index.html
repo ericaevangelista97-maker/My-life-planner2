@@ -9,52 +9,224 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
+  <div class="shell">
+    <header class="masthead">
       <div>
+        <div class="eyebrow" id="eyebrow">YOUR LIFE, BEAUTIFULLY ORGANIZED</div>
         <h1 class="brand">My Life Planner ✦</h1>
         <p id="status-bar" class="status">IndexedDB...</p>
       </div>
-      <nav class="tabs" aria-label="Navigazione">
-        <button type="button" class="tab active" data-view="agenda" id="tab-agenda">Agenda</button>
-        <button type="button" class="tab" data-view="settings" id="tab-settings">Impostazioni</button>
-      </nav>
+      <div class="head-controls">
+        <select id="lang-select" class="pill-select" aria-label="Language">
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="en">🇬🇧 English</option>
+        </select>
+        <button type="button" id="quick-add-btn" class="btn-rose" title="Nuovo">+</button>
+      </div>
     </header>
 
-    <main id="view-agenda" class="view active">
-      <section class="card">
-        <div class="cal-header">
-          <button type="button" id="prev-month" class="btn ghost">‹</button>
-          <h2 id="month-title"></h2>
-          <button type="button" id="next-month" class="btn ghost">›</button>
+    <nav class="topnav" aria-label="Sezioni">
+      <button type="button" class="nav-btn active" data-view="home" id="nav-home">Home</button>
+      <button type="button" class="nav-btn" data-view="agenda" id="nav-agenda">Agenda</button>
+      <button type="button" class="nav-btn" data-view="tasks" id="nav-tasks">Attività</button>
+      <button type="button" class="nav-btn" data-view="wellness" id="nav-wellness">Benessere</button>
+      <button type="button" class="nav-btn" data-view="finance" id="nav-finance">Finanze</button>
+      <button type="button" class="nav-btn" data-view="options" id="nav-options">Opzioni</button>
+    </nav>
+
+    <!-- HOME -->
+    <main id="view-home" class="view active">
+      <section class="hero-card" id="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-day" id="hero-day">Martedì</div>
+            <div class="hero-date" id="hero-date">22 dicembre 2026</div>
+            <div class="hero-decor" id="hero-decor">❄️ ✨</div>
+          </div>
+          <span class="badge" id="countdown-badge">🎄 -3g Natale</span>
         </div>
-        <div class="weekdays" id="weekdays"></div>
-        <div class="grid" id="calendar-grid"></div>
+
+        <blockquote class="hero-quote" id="hero-quote">“Il presente è ciò che possiamo vivere.”</blockquote>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong id="stat-events">0</strong>
+            <span id="lbl-stat-events">Appuntamenti</span>
+          </div>
+          <div class="stat-box">
+            <strong id="stat-tasks">0</strong>
+            <span id="lbl-stat-tasks">Cose da fare</span>
+          </div>
+          <div class="stat-box">
+            <strong id="stat-meds">0</strong>
+            <span id="lbl-stat-meds">Medicine</span>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="lbl-progress">Progressi</span>
+            <strong id="progress-pct">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+
+        <div class="hero-summary">
+          <div class="summary-title" id="lbl-summary">Riepilogo impegni</div>
+          <ul id="home-summary-list" class="clean-list"></ul>
+        </div>
       </section>
 
-      <section class="card">
-        <div class="day-head">
-          <h2 id="selected-day-title"></h2>
-          <button type="button" id="new-event-btn" class="btn primary">+ Nuovo</button>
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="lbl-week">La settimana</h2>
+          <span class="muted" id="selected-date-chip"></span>
         </div>
-        <ul id="event-list" class="event-list"></ul>
+        <div class="week-strip" id="week-strip"></div>
+      </section>
+
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="lbl-home-events">Appuntamenti</h2>
+            <button type="button" class="mini-plus" data-open="event">+</button>
+          </div>
+          <ul id="home-events-list" class="clean-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="lbl-home-meds">Medicine</h2>
+            <button type="button" class="mini-plus" data-open="med">+</button>
+          </div>
+          <ul id="home-meds-list" class="clean-list"></ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="lbl-home-tasks">Cose da fare</h2>
+          <button type="button" class="mini-plus" data-open="task">+</button>
+        </div>
+        <ul id="home-tasks-list" class="clean-list"></ul>
       </section>
     </main>
 
-    <main id="view-settings" class="view">
-      <section class="card">
-        <h2 id="settings-title">Impostazioni</h2>
+    <!-- AGENDA + GOOGLE CALENDAR -->
+    <main id="view-agenda" class="view">
+      <section class="panel">
+        <div class="gcal-box">
+          <div>
+            <strong id="lbl-gcal-title">Google Calendar</strong>
+            <div class="muted" id="gcal-status">Non collegato (OAuth non configurato)</div>
+          </div>
+          <div class="row-gap">
+            <button type="button" id="gcal-connect-btn" class="btn-soft">🔗 Collega</button>
+            <button type="button" id="gcal-sync-btn" class="btn-soft">🔄 Sincronizza</button>
+            <label class="btn-soft file-label">
+              <span>📥 ICS</span>
+              <input type="file" id="ics-input" accept=".ics,text/calendar" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="cal-head">
+          <button type="button" id="prev-month" class="btn-soft">‹</button>
+          <h2 id="month-title"></h2>
+          <button type="button" id="next-month" class="btn-soft">›</button>
+        </div>
+        <div class="weekdays" id="weekdays"></div>
+        <div class="cal-grid" id="calendar-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="agenda-day-title"></h2>
+          <button type="button" class="btn-rose" data-open="event">+ Nuovo</button>
+        </div>
+        <ul id="agenda-events-list" class="clean-list"></ul>
+      </section>
+    </main>
+
+    <!-- ATTIVITÀ / TO-DO -->
+    <main id="view-tasks" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="lbl-tasks-title">Tracker cose da fare</h2>
+          <button type="button" class="btn-rose" data-open="task">+ Attività</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="lbl-tasks-progress">Completamento</span>
+            <strong id="tasks-pct">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="tasks-fill"></div></div>
+        </div>
+        <ul id="tasks-list" class="clean-list"></ul>
+      </section>
+    </main>
+
+    <!-- BENESSERE / MEDICINE -->
+    <main id="view-wellness" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="lbl-meds-title">Tracker medicine</h2>
+          <button type="button" class="btn-rose" data-open="med">+ Medicina</button>
+        </div>
+        <p class="muted" id="lbl-meds-note">Le dosi restano "Da confermare" finché non scegli Presa o Non presa.</p>
+        <ul id="meds-list" class="clean-list"></ul>
+      </section>
+    </main>
+
+    <!-- FINANZE (base collegata) -->
+    <main id="view-finance" class="view">
+      <section class="panel">
+        <h2 id="lbl-finance-title">Finanze personali</h2>
+        <p class="muted" id="lbl-finance-note">Sezione pronta per il prossimo modulo: budget, entrate, spese fisse/variabili e obiettivi di risparmio.</p>
+      </section>
+    </main>
+
+    <!-- OPZIONI / NOTIFICHE / BACKUP -->
+    <main id="view-options" class="view">
+      <section class="panel">
+        <h2 id="lbl-notif-title">🔔 Notifiche e promemoria</h2>
+        <div class="notif-row">
+          <span id="lbl-notif-perm">Permesso browser</span>
+          <button type="button" id="req-notif-btn" class="btn-soft">Attiva notifiche</button>
+        </div>
+        <label class="toggle-row"><input type="checkbox" id="notif-events" checked /> <span id="lbl-n-events">Appuntamenti</span></label>
+        <label class="toggle-row"><input type="checkbox" id="notif-tasks" checked /> <span id="lbl-n-tasks">Cose da fare</span></label>
+        <label class="toggle-row"><input type="checkbox" id="notif-meds" checked /> <span id="lbl-n-meds">Medicine</span></label>
         <label class="field">
-          <span id="lang-label">Lingua / Language</span>
-          <select id="lang-select">
-            <option value="it">Italiano</option>
-            <option value="en">English</option>
+          <span id="lbl-lead">Anticipo appuntamenti (minuti)</span>
+          <select id="notif-lead">
+            <option value="0">0</option>
+            <option value="5">5</option>
+            <option value="15" selected>15</option>
+            <option value="30">30</option>
+            <option value="60">60</option>
           </select>
         </label>
-        <div class="row">
-          <button type="button" id="export-json" class="btn secondary">Esporta JSON</button>
-          <label class="btn secondary file-btn">
-            <span id="import-label">Importa JSON</span>
+        <p class="muted" id="lbl-notif-limit">Nota Android/Web: le notifiche funzionano in modo affidabile quando il sito è aperto o in scheda attiva.</p>
+      </section>
+
+      <section class="panel">
+        <h2 id="lbl-gcal-cfg">Google Calendar OAuth (configurazione)</h2>
+        <label class="field">
+          <span>Google Client ID</span>
+          <input type="text" id="gcal-client-id" placeholder="xxxx.apps.googleusercontent.com" />
+        </label>
+        <button type="button" id="save-gcal-cfg" class="btn-soft">Salva configurazione</button>
+      </section>
+
+      <section class="panel">
+        <h2 id="lbl-backup-title">Backup e ripristino</h2>
+        <div class="row-gap">
+          <button type="button" id="export-json" class="btn-soft">Esporta JSON</button>
+          <label class="btn-soft file-label">
+            <span>Importa JSON</span>
             <input type="file" id="import-json" accept="application/json" hidden />
           </label>
         </div>
@@ -62,36 +234,52 @@
     </main>
   </div>
 
-  <dialog id="event-dialog" class="dialog">
-    <form method="dialog" id="event-form" class="form">
-      <h3 id="dialog-title">Appuntamento</h3>
-      <input type="hidden" id="event-id" />
-      <label class="field">
-        <span id="label-title">Titolo</span>
-        <input type="text" id="event-title" required />
-      </label>
-      <div class="row-2">
-        <label class="field">
-          <span id="label-date">Data</span>
-          <input type="date" id="event-date" required />
-        </label>
-        <label class="field">
-          <span id="label-time">Ora</span>
-          <input type="time" id="event-time" value="09:00" />
-        </label>
+  <!-- MODAL APPUNTAMENTO -->
+  <dialog id="dlg-event" class="dlg">
+    <form method="dialog" id="form-event" class="dlg-form">
+      <h3 id="dlg-event-title">Appuntamento</h3>
+      <input type="hidden" id="ev-id" />
+      <label class="field"><span>Titolo</span><input type="text" id="ev-title" required /></label>
+      <div class="two-col">
+        <label class="field"><span>Data</span><input type="date" id="ev-date" required /></label>
+        <label class="field"><span>Ora</span><input type="time" id="ev-time" value="09:00" /></label>
       </div>
-      <label class="field">
-        <span id="label-category">Categoria</span>
-        <select id="event-category">
-          <option value="personal">Personale</option>
-          <option value="work">Lavoro</option>
-          <option value="health">Salute</option>
-        </select>
-      </label>
-      <div class="dialog-actions">
-        <button type="button" id="delete-event-btn" class="btn danger" hidden>Elimina</button>
-        <button type="button" id="cancel-event-btn" class="btn ghost">Annulla</button>
-        <button type="submit" id="save-event-btn" class="btn primary">Salva</button>
+      <div class="dlg-actions">
+        <button type="button" id="ev-del" class="btn-danger" hidden>Elimina</button>
+        <button type="button" class="btn-soft" data-close="dlg-event">Annulla</button>
+        <button type="submit" class="btn-rose">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL ATTIVITÀ -->
+  <dialog id="dlg-task" class="dlg">
+    <form method="dialog" id="form-task" class="dlg-form">
+      <h3>Nuova attività</h3>
+      <label class="field"><span>Titolo</span><input type="text" id="tk-title" required /></label>
+      <div class="two-col">
+        <label class="field"><span>Data</span><input type="date" id="tk-date" required /></label>
+        <label class="field"><span>Ora promemoria</span><input type="time" id="tk-time" value="10:00" /></label>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn-soft" data-close="dlg-task">Annulla</button>
+        <button type="submit" class="btn-rose">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL MEDICINA -->
+  <dialog id="dlg-med" class="dlg">
+    <form method="dialog" id="form-med" class="dlg-form">
+      <h3>Nuova medicina</h3>
+      <label class="field"><span>Nome</span><input type="text" id="md-name" required /></label>
+      <div class="two-col">
+        <label class="field"><span>Dosaggio</span><input type="text" id="md-dose" placeholder="1 compressa" /></label>
+        <label class="field"><span>Orario</span><input type="time" id="md-time" value="08:00" required /></label>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn-soft" data-close="dlg-med">Annulla</button>
+        <button type="submit" class="btn-rose">Salva</button>
       </div>
     </form>
   </dialog>
